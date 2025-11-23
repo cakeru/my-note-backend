@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    ports: 
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    ports: 
+      - "5173:5173"
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=mynotes
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5678:5678"
+
+volumes:
+  postgres_data:
